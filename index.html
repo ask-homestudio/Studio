@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A.S.K HOME STUDIO | Uniquely Aesthetic — Heritage Interiors</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        *, *::before, *::after {
+            margin: 0; padding: 0; box-sizing: border-box;
+        }
+
+        :root {
+            --walnut: #2A1A0F;
+            --brass: #C5A45C;
+            --brass-light: #D4B97A;
+            --brass-dim: #8C7240;
+            --parchment: #F9F6EE;
+            --parchment-warm: #F2EDD9;
+            --charcoal: #0E0C09;
+            --deep-wood: #1A110A;
+            --mid-wood: #241509;
+            --gold-dim: #B48C48;
+            --ink: #12100E;
+        }
+
+        html { 
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: var(--charcoal);
+            color: var(--parchment);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ---- CUSTOM CURSOR ---- */
+        .cursor {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--brass);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.08s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+            mix-blend-mode: difference;
+        }
+        .cursor-ring {
+            position: fixed;
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(197, 164, 92, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: transform 0.18s ease, width 0.35s ease, height 0.35s ease;
+        }
+
+        /* ---- NOISE TEXTURE OVERLAY ---- */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9990;
+            opacity: 0.5;
+        }
+
+        /* ---- CORNER ORNAMENTS ---- */
+        .corner-ornament {
+            position: fixed;
+            width: 100px;
+            height: 100px;
+            pointer-events: none;
+            z-index: 500;
+            opacity: 0.25;
+        }
+        .corner-ornament svg { width: 100%; height: 100%; }
+        .corner-tl { top: 16px; left: 16px; }
+        .corner-tr { top: 16px; right: 16px; transform: scaleX(-1); }
+        .corner-bl { bottom: 16px; left: 16px; transform: scaleY(-1); }
+        .corner-br { bottom: 16px; right: 16px; transform: scale(-1); }
+
+        /* ========= MENU BAR ========= */
+        .menu-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(14, 12, 9, 0.92);
+            backdrop-filter: blur(12px);
+            z-index: 1002;
+            padding: 0.8rem 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(197, 164, 92, 0.3);
+        }
+
+        .menu-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-logo-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: var(--brass-light);
+            padding: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .menu-logo-text {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--brass-light);
+            letter-spacing: 2px;
+        }
+
+        .menu-logo-text span {
+            color: var(--parchment);
+            font-weight: 400;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu li a {
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: var(--parchment-warm);
+            transition: all 0.3s;
+            padding-bottom: 4px;
+            border-bottom: 1px solid transparent;
+        }
+
+        .nav-menu li a:hover {
+            color: var(--brass);
+            border-bottom-color: var(--brass);
+        }
+        
+        .nav-menu li a.active {
+            color: var(--brass);
+            border-bottom-color: var(--brass);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--brass);
+            color: var(--brass);
+            padding: 8px 16px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .menu-toggle:hover {
+            background: var(--brass);
+            color: var(--charcoal);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background-image: url('https://images.pexels.com/photos/3616236/antique-camera-vintage-room.jpg?auto=compress&cs=tinysrgb&w=1600');
+            background-size: cover;
+            background-position: 50% 40%;
+            background-attachment: fixed;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 40% 60%, rgba(42,26,15,0.6) 0%, #080604 85%);
+            pointer-events: none;
+        }
+        .hero-bg-lines {
+            position: absolute;
+            inset: 0;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(197,164,92,0.04) 80px),
+                repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(197,164,92,0.04) 80px);
+            pointer-events: none;
+        }
+        .hero-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, transparent 30%, rgba(8,6,4,0.85) 100%);
+            pointer-events: none;
+        }
+        .hero-title {
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-eyebrow {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 10px;
+            font-size: clamp(0.55rem, 2vw, 0.75rem);
+            color: var(--brass);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            opacity: 0;
+        }
+        .hero-eyebrow::before, .hero-eyebrow::after {
+            content: '';
+            display: inline-block;
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--brass));
+        }
+        .hero-eyebrow::after { background: linear-gradient(90deg, var(--brass), transparent); }
+        
+        .hero-title h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 14vw, 9rem);
+            font-style: italic;
+            font-weight: 700;
+            color: var(--parchment);
+            text-shadow: 0 8px 40px rgba(0,0,0,0.7);
+            line-height: 0.9;
+            letter-spacing: -2px;
+            opacity: 0;
+        }
+        .hero-title h1 span { color: var(--brass); }
+        .hero-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(0.9rem, 3vw, 1.3rem);
+            font-style: italic;
+            color: var(--parchment);
+            opacity: 0;
+            margin-top: 1.5rem;
+            letter-spacing: 2px;
+        }
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cinzel', serif;
+            font-size: 0.5rem;
+            letter-spacing: 5px;
+            color: var(--brass);
+            opacity: 0.7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: float 2s ease-in-out infinite;
+            z-index: 5;
+        }
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(180deg, var(--brass), transparent);
+        }
+        @keyframes float { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+        /* VIDEO SECTION - Smaller Size */
+        .video-section {
+            padding: 60px 6%;
+            background: linear-gradient(135deg, #0a0806 0%, #14100c 100%);
+            position: relative;
+        }
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 2px solid rgba(197,164,92,0.3);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            position: relative;
+        }
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 450px;
+            object-fit: cover;
+        }
+        .video-caption {
+            text-align: center;
+            margin-top: 16px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            color: var(--brass-dim);
+        }
+
+        /* ========= SLIDESHOW GALLERY WITH SIDE ARROWS ========= */
+        .sets-gallery {
+            background: #0c0906;
+            padding: 80px 6%;
+        }
+        
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .gallery-header .eyebrow {
+            font-family: 'Cinzel', serif;
+            font-size: 0.6rem;
+            letter-spacing: 8px;
+            color: var(--brass-dim);
+            margin-bottom: 1rem;
+        }
+        
+        .gallery-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-style: italic;
+            color: var(--brass-light);
+        }
+        
+        .slideshow-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .slides-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .slides-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            will-change: transform;
+        }
+        
+        .slide {
+            flex: 0 0 100%;
+            padding: 20px;
+        }
+        
+        .room-card {
+            background: var(--deep-wood);
+            border: 1px solid rgba(197,164,92,0.3);
+            box-shadow: 0 40px 80px -20px rgba(0,0,0,0.9);
+            display: flex;
+            overflow: hidden;
+            position: relative;
+            border-radius: 4px;
+        }
+        
+        .room-card::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(197,164,92,0.08);
+            pointer-events: none;
+            z-index: 5;
+            border-radius: 2px;
+        }
+        
+        .room-visual {
+            flex: 1.5;
+            overflow: hidden;
+            position: relative;
+            min-height: 500px;
+        }
+        
+        .room-visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 60%, var(--deep-wood) 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .room-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        
+        .room-card:hover .room-visual img { transform: scale(1.05); }
+        
+        .room-visual-num {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.55rem;
+            letter-spacing: 4px;
+            color: var(--brass);
+            background: rgba(14,12,9,0.7);
+            backdrop-filter: blur(8px);
+            padding: 6px 14px;
+            border: 1px solid rgba(197,164,92,0.3);
+            z-index: 4;
+        }
+        
+        .room-text {
+            flex: 0.9;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--deep-wood);
+            position: relative;
+            z-index: 3;
+        }
+        
+        .filigree-mark {
+            font-size: 2.2rem;
+            color: var(--brass);
+            margin-bottom: 1rem;
+            opacity: 0.6;
+        }
+        
+        .room-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 3vw, 2.6rem);
+            color: var(--brass-light);
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+        
+        .set-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.55rem;
+            letter-spacing: 2px;
+            color: var(--gold-dim);
+            border-left: 2px solid var(--brass-dim);
+            padding-left: 10px;
+            margin: 12px 0 18px;
+        }
+        
+        .room-text p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            line-height: 1.7;
+            opacity: 0.8;
+            margin-bottom: 1.2rem;
+        }
+        
+        .props-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .props-list li {
+            font-size: 0.62rem;
+            background: rgba(197,164,92,0.1);
+            padding: 5px 12px;
+            border: 0.5px solid rgba(197,164,92,0.3);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .room-meta {
+            margin-top: auto;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(197,164,92,0.2);
+            font-family: 'Cinzel', serif;
+            font-size: 0.58rem;
+            color: var(--brass-dim);
+            letter-spacing: 3px;
+        }
+        
+        /* Slideshow Navigation - Side arrows */
+        .slideshow-nav-side {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 10px;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .nav-side-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(14,12,9,0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--brass);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: all 0.3s;
+            color: var(--brass);
+            font-size: 1.8rem;
+            font-weight: 300;
+            opacity: 0.8;
+        }
+        
+        .nav-side-btn:hover {
+            background: var(--brass);
+            color: var(--charcoal);
+            transform: scale(1.1);
+            opacity: 1;
+        }
+        
+        /* Bottom dots and counter */
+        .slideshow-footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .slide-dots {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(197,164,92,0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .dot.active {
+            background: var(--brass);
+            transform: scale(1.3);
+        }
+        
+        .dot:hover {
+            background: var(--brass-light);
+        }
+        
+        .slide-counter {
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: var(--brass-dim);
+        }
+
+        /* Other sections */
+        .marquee-band {
+            overflow: hidden;
+            background: var(--brass);
+            padding: 12px 0;
+            white-space: nowrap;
+        }
+        .marquee-inner {
+            display: inline-flex;
+            animation: marquee 22s linear infinite;
+        }
+        .marquee-item {
+            font-family: 'Cinzel', serif;
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            color: var(--charcoal);
+            font-weight: 700;
+            padding: 0 40px;
+        }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        .reveal { opacity: 0; transform: translateY(30px); }
+        .pricing-section { background: var(--parchment-warm); padding: 80px 6%; color: var(--walnut); position: relative; }
+        .mandates { background: #0E0C09; padding: 80px 6%; }
+        .social-section { background: #080604; padding: 80px 6% 0; }
+        footer { background: var(--charcoal); padding: 80px 5% 60px; text-align: center; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header .eyebrow { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 8px; color: var(--brass-dim); margin-bottom: 1rem; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 3.5rem); font-style: italic; }
+        .social-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; max-width: 1100px; margin: 60px auto 0; background: rgba(197,164,92,0.12); }
+        .social-card { background: #0e0b07; padding: 50px 35px; text-decoration: none; color: var(--parchment); transition: background 0.4s; display: block; text-align: center; }
+        .social-handle { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-style: italic; color: var(--brass-light); margin-bottom: 4px; }
+        .social-platform { font-family: 'Cinzel', serif; font-size: 0.5rem; letter-spacing: 5px; color: var(--brass-dim); margin-bottom: 16px; }
+        .social-cta { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 3px; color: var(--brass); display: inline-flex; align-items: center; gap: 6px; border-bottom: 1px solid rgba(197,164,92,0.3); padding-bottom: 4px; transition: gap 0.3s; }
+        .social-card:hover .social-cta { gap: 12px; }
+        .wa-btn { background: var(--brass); color: var(--charcoal); padding: 18px 50px; text-decoration: none; font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 6px; display: inline-block; margin: 10px; transition: all 0.35s; font-size: 0.75rem; }
+        .footer-details { display: flex; justify-content: center; gap: 50px; flex-wrap: wrap; margin-top: 60px; }
+        .footer-detail-label { font-family: 'Cinzel', serif; font-size: 0.5rem; letter-spacing: 4px; color: var(--brass-dim); margin-bottom: 6px; }
+        .footer-detail-val { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: rgba(249,246,238,0.75); font-style: italic; }
+        .studio-credit { margin-top: 70px; font-size: 0.55rem; letter-spacing: 5px; opacity: 0.3; font-family: 'Montserrat', sans-serif; }
+        .section-divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 20px; }
+        .divider-diamond { width: 8px; height: 8px; border: 1px solid var(--brass); transform: rotate(45deg); }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .pricing-card {
+            background: var(--parchment);
+            padding: 2rem;
+            position: relative;
+            transition: all 0.4s;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .pricing-card:hover { transform: translateY(-10px); }
+        .pricing-card.featured { background: var(--walnut); color: white; border: 1px solid var(--brass); }
+        .pricing-card.featured .option-name,
+        .pricing-card.featured .pricing-note,
+        .pricing-card.featured .option-price { color: white; }
+        .pricing-card.featured h3 { color: var(--brass-light); }
+        .badge-featured {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--brass);
+            color: var(--charcoal);
+            font-family: 'Cinzel', serif;
+            font-size: 0.5rem;
+            letter-spacing: 3px;
+            padding: 5px 16px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        .pricing-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--walnut);
+            margin-bottom: 0.5rem;
+            border-left: 3px solid var(--brass);
+            padding-left: 12px;
+        }
+        .pricing-card.featured h3 { color: var(--brass-light); border-left-color: var(--brass-light); }
+        .price-option {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(197,164,92,0.2);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .option-name { font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 500; color: var(--mid-wood); }
+        .option-price { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700; color: var(--brass-dim); }
+        .pricing-card.featured .option-price { color: var(--brass-light); }
+        .pricing-note {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.7rem;
+            font-style: italic;
+            color: rgba(42,26,15,0.6);
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(197,164,92,0.2);
+        }
+        .pricing-card.featured .pricing-note { color: rgba(255,255,255,0.8); border-top-color: rgba(197,164,92,0.3); }
+        .children-note {
+            background: rgba(197,164,92,0.15);
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            margin-top: 8px;
+            text-align: center;
+        }
+        .females-only {
+            display: inline-block;
+            background: var(--brass-dim);
+            color: var(--parchment);
+            font-size: 0.6rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-top: 8px;
+        }
+        
+        .mandate-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; max-width: 1000px; margin: 0 auto; background: rgba(197,164,92,0.15); }
+        .mandate-item { background: #141009; padding: 2rem; transition: background 0.4s; }
+        .mandate-item:hover { background: #1a130a; }
+        .mandate-item h4 { font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 4px; color: var(--brass); margin-bottom: 1rem; }
+        .mandate-item p { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: rgba(249,246,238,0.65); }
+
+        @media (max-width: 1100px) {
+            .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+            .room-card { flex-direction: column; }
+            .room-visual { min-height: 300px; }
+            .room-visual::after { background: linear-gradient(180deg, transparent 60%, var(--deep-wood) 100%); }
+            .nav-side-btn { width: 40px; height: 40px; font-size: 1.2rem; }
+        }
+        @media (max-width: 900px) {
+            .menu-toggle { display: block; }
+            .nav-menu { display: none; width: 100%; flex-direction: column; align-items: center; gap: 1rem; padding: 1rem 0; background: rgba(14,12,9,0.95); border-radius: 8px; margin-top: 0.5rem; }
+            .nav-menu.active { display: flex; }
+            .social-cards { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 700px) {
+            .pricing-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .hero { background-attachment: scroll; }
+            .menu-logo-img { width: 48px; height: 48px; }
+            .menu-logo-text { font-size: 0.9rem; }
+            .slide { padding: 10px; }
+            .room-text { padding: 1.5rem; }
+            .nav-side-btn { width: 32px; height: 32px; font-size: 0.9rem; }
+            .video-container { max-width: 95%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- Corner Ornaments -->
+    <div class="corner-ornament corner-tl"><svg viewBox="0 0 100 100" fill="none"><path d="M10 10 L10 50 M10 10 L50 10" stroke="#C5A45C" stroke-width="1"/><path d="M10 10 L40 40" stroke="#C5A45C" stroke-width="0.5" stroke-dasharray="2 3"/><circle cx="10" cy="10" r="4" stroke="#C5A45C" stroke-width="0.8" fill="none"/></svg></div>
+    <div class="corner-ornament corner-tr"><svg viewBox="0 0 100 100" fill="none"><path d="M10 10 L10 50 M10 10 L50 10" stroke="#C5A45C" stroke-width="1"/><path d="M10 10 L40 40" stroke="#C5A45C" stroke-width="0.5" stroke-dasharray="2 3"/><circle cx="10" cy="10" r="4" stroke="#C5A45C" stroke-width="0.8" fill="none"/></svg></div>
+    <div class="corner-ornament corner-bl"><svg viewBox="0 0 100 100" fill="none"><path d="M10 10 L10 50 M10 10 L50 10" stroke="#C5A45C" stroke-width="1"/><path d="M10 10 L40 40" stroke="#C5A45C" stroke-width="0.5" stroke-dasharray="2 3"/><circle cx="10" cy="10" r="4" stroke="#C5A45C" stroke-width="0.8" fill="none"/></svg></div>
+    <div class="corner-ornament corner-br"><svg viewBox="0 0 100 100" fill="none"><path d="M10 10 L10 50 M10 10 L50 10" stroke="#C5A45C" stroke-width="1"/><path d="M10 10 L40 40" stroke="#C5A45C" stroke-width="0.5" stroke-dasharray="2 3"/><circle cx="10" cy="10" r="4" stroke="#C5A45C" stroke-width="0.8" fill="none"/></svg></div>
+
+    <!-- MENU BAR -->
+    <div class="menu-bar">
+        <div class="menu-logo-area">
+            <img class="menu-logo-img" src="assets/LOGO.png" alt="A.S.K Homestudio Logo" onerror="this.src='https://placehold.co/200x200?text=ASK'">
+            <div class="menu-logo-text">A.S.K <span>HOMESTUDIO</span></div>
+        </div>
+        <button class="menu-toggle" id="menuToggle">☰ MENU</button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#hero" data-section="hero">HOME</a></li>
+            <li><a href="#sets" data-section="sets">THE SETS</a></li>
+            <li><a href="#pricing" data-section="pricing">PRICING</a></li>
+            <li><a href="#mandates" data-section="mandates">MANDATES</a></li>
+            <li><a href="#social" data-section="social">FOLLOW</a></li>
+            <li><a href="#contact" data-section="contact">CONTACT</a></li>
+        </ul>
+    </div>
+
+    <!-- HERO -->
+    <header class="hero" id="hero">
+        <div class="hero-bg-lines"></div>
+        <div class="hero-vignette"></div>
+        <div class="hero-title">
+            <div class="hero-eyebrow" id="heroEyebrow">✦ THE ASK HOMESTUDIO EXPERIENCE ✦</div>
+            <h1 id="heroTitle">Uniquely<br><span>Aesthetic</span></h1>
+            <p class="hero-tagline" id="heroTagline">Where antique soul meets timeless imagery</p>
+        </div>
+        <div class="hero-scroll-hint">
+            <span>EXPLORE THE SETS</span>
+            <div class="scroll-line"></div>
+        </div>
+    </header>
+
+    <!-- VIDEO SECTION - SMALLER SIZE -->
+    <section class="video-section reveal">
+        <div class="section-header">
+            <div class="eyebrow">✦ STUDIO TOUR ✦</div>
+            <h2>Walk Through Our Space</h2>
+            <div class="section-divider"><div class="divider-diamond"></div></div>
+        </div>
+        <div class="video-container">
+            <video id="studioVideo" controls playsinline>
+                <source src="assets/video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="video-caption">Experience the antique elegance of ASK Homestudio in HD</div>
+    </section>
+
+    <!-- MARQUEE BAND -->
+    <div class="marquee-band">
+        <div class="marquee-inner">
+            <span class="marquee-item">✦ WEDDING PHOTOGRAPHY</span>
+            <span class="marquee-item">✦ CASUAL SESSIONS</span>
+            <span class="marquee-item">✦ EDITORIAL SHOOTS</span>
+            <span class="marquee-item">✦ FAMILY PORTRAITS</span>
+            <span class="marquee-item">✦ ANTIQUE HERITAGE SETS</span>
+            <span class="marquee-item">✦ MANSEHRA · PAKISTAN</span>
+            <span class="marquee-item">✦ BOOKING OPEN</span>
+            <span class="marquee-item">✦ WEDDING PHOTOGRAPHY</span>
+            <span class="marquee-item">✦ CASUAL SESSIONS</span>
+            <span class="marquee-item">✦ EDITORIAL SHOOTS</span>
+            <span class="marquee-item">✦ FAMILY PORTRAITS</span>
+            <span class="marquee-item">✦ ANTIQUE HERITAGE SETS</span>
+            <span class="marquee-item">✦ MANSEHRA · PAKISTAN</span>
+            <span class="marquee-item">✦ BOOKING OPEN</span>
+        </div>
+    </div>
+
+    <!-- SLIDESHOW GALLERY WITH SIDE ARROWS -->
+    <div class="sets-gallery" id="sets">
+        <div class="gallery-header reveal">
+            <div class="eyebrow">✦ OUR SIGNATURE SPACES ✦</div>
+            <h2>Curated Antique Sets</h2>
+            <div class="section-divider"><div class="divider-diamond"></div></div>
+        </div>
+        
+        <div class="slideshow-container">
+            <div class="slides-wrapper">
+                <div class="slides-track" id="slidesTrack">
+                    <!-- Slide 1 -->
+                    <div class="slide">
+                        <div class="room-card">
+                            <div class="room-visual">
+                                <div class="room-visual-num">SPACE 01 / 06</div>
+                                <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200&h=800&fit=crop" alt="Drawing Room">
+                            </div>
+                            <div class="room-text">
+                                <div class="filigree-mark">❦</div>
+                                <h3>The Drawing Room</h3>
+                                <div class="set-badge">✦ HERITAGE INDOOR · ANTIQUE CURATED</div>
+                                <p>The heart of ASK Homestudio — antique elegance. Chesterfield seating, gilded mirrors, brass accents create the perfect timeless atmosphere.</p>
+                                <ul class="props-list"><li>Chesterfield Sofa</li><li>Brass Floor Lamp</li><li>Gilded Mirror</li><li>Persian Rug</li><li>Antique Clock</li></ul>
+                                <div class="room-meta">INDOOR · DAY & NIGHT · 2-HOUR SESSIONS</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="slide">
+                        <div class="room-card">
+                            <div class="room-visual">
+                                <div class="room-visual-num">SPACE 02 / 06</div>
+                                <img src="https://images.unsplash.com/photo-1616486338813-53a2b4d8b96e?w=1200&h=800&fit=crop" alt="Lounge">
+                            </div>
+                            <div class="room-text">
+                                <div class="filigree-mark">⚜</div>
+                                <h3>The Lounge</h3>
+                                <div class="set-badge">✦ COZY AMBIENCE · MOOD LIGHTING</div>
+                                <p>Warm velvet textures, brass tea trolley, and curated vintage props create an intimate atmosphere perfect for couple portraits.</p>
+                                <ul class="props-list"><li>Tufted Armchairs</li><li>Brass Tea Trolley</li><li>Antique Mirror</li><li>Silk Curtains</li></ul>
+                                <div class="room-meta">INDOOR · FLEXIBLE STYLING · EVENING LIGHTING</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="slide">
+                        <div class="room-card">
+                            <div class="room-visual">
+                                <div class="room-visual-num">SPACE 03 / 06</div>
+                                <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=1200&h=800&fit=crop" alt="Dining">
+                            </div>
+                            <div class="room-text">
+                                <div class="filigree-mark">🍽</div>
+                                <h3>The Dining Room</h3>
+                                <div class="set-badge">✦ GRAND TABLE SETTING · ELEGANT AURA</div>
+                                <p>A stately dining setting with grand table, candelabras, and heritage crockery. Perfect for styled editorial shoots.</p>
+                                <ul class="props-list"><li>Heritage Dining Table</li><li>Candelabra</li><li>Fine Crockery</li><li>Floral Centrepiece</li></ul>
+                                <div class="room-meta">INDOOR · TABLE STYLING · GOLDEN HOUR</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="slide">
+                        <div class="room-card">
+                            <div class="room-visual">
+                                <div class="room-visual-num">SPACE 04 / 06</div>
+                                <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1200&h=800&fit=crop" alt="Balcony">
+                            </div>
+                            <div class="room-text">
+                                <div class="filigree-mark">❀</div>
+                                <h3>The Balcony</h3>
+                                <div class="set-badge">✦ ARCHITECTURAL · OPEN SKY · GOLDEN HOUR</div>
+                                <p>Elevated open-air balcony with dramatic architectural framing and sweeping sky views. Drone-friendly for aerial couple shots.</p>
+                                <ul class="props-list"><li>Open Sky View</li><li>Architectural Railing</li><li>Drone Access</li><li>Lanterns</li></ul>
+                                <div class="room-meta">OUTDOOR · GOLDEN HOUR IDEAL · DRONE SHOTS</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 5 -->
+                    <div class="slide">
+                        <div class="room-card">
+                            <div class="room-visual">
+                                <div class="room-visual-num">SPACE 05 / 06</div>
+                                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=800&fit=crop" alt="Date Palm">
+                            </div>
+                            <div class="room-text">
+                                <div class="filigree-mark">🌴</div>
+                                <h3>Date Palm Courtyard</h3>
+                                <div class="set-badge">✦ 4 KHAJOOR TREES · NATURAL SHADE · DRONE READY</div>
+                                <p>Our crown jewel outdoor space — four towering date palm trees frame a natural courtyard unlike any studio backdrop.</p>
+                                <ul class="props-list"><li>4 Date Palm Trees</li><li>Natural Shade</li><li>Drone Access</li><li>Antique Bench</li></ul>
+                                <div class="room-meta">OUTDOOR · SUNRISE & GOLDEN HOUR · DRONE READY</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 6 -->
+                    <div class="slide">
+                        <div class="room-card">
+                            <div class="room-visual">
+                                <div class="room-visual-num">SPACE 06 / 06</div>
+                                <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200&h=800&fit=crop" alt="Lawn">
+                            </div>
+                            <div class="room-text">
+                                <div class="filigree-mark">🌿</div>
+                                <h3>The Open Lawn</h3>
+                                <div class="set-badge">✦ OPEN AIR · GARDEN STYLING · FULLY FLEXIBLE</div>
+                                <p>A lush open lawn that becomes whatever you envision — from rustic picnic editorials to royal outdoor gatherings.</p>
+                                <ul class="props-list"><li>Open Green Space</li><li>Natural Light</li><li>Wicker Set</li><li>String Lights</li></ul>
+                                <div class="room-meta">OUTDOOR · ALL SESSIONS · CUSTOMISABLE SETUP</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Side Navigation Arrows -->
+            <div class="slideshow-nav-side">
+                <div class="nav-side-btn" id="prevSlideBtn">◀</div>
+                <div class="nav-side-btn" id="nextSlideBtn">▶</div>
+            </div>
+        </div>
+        
+        <!-- Bottom Dots and Counter -->
+        <div class="slideshow-footer">
+            <div class="slide-dots" id="slideDots"></div>
+            <div class="slide-counter" id="slideCounter">SET 01 OF 06</div>
+        </div>
+    </div>
+
+    <!-- PRICING SECTION -->
+    <section class="pricing-section" id="pricing">
+        <div class="section-header reveal">
+            <p class="eyebrow">PHOTOGRAPHY PACKAGES</p>
+            <h2>Investment & Pricing</h2>
+            <div class="section-divider"><div class="divider-diamond"></div></div>
+        </div>
+        
+        <div class="pricing-grid reveal">
+            <div class="pricing-card featured"><div class="badge-featured">✦ MOST POPULAR ✦</div><h3>Bridal Shoot (Day)</h3><div class="price-option"><span class="option-name">Partial House</span><span class="option-price">PKR 7,000</span></div><div class="price-option"><span class="option-name">Full House Access</span><span class="option-price">PKR 9,000</span></div><div class="pricing-note">✨ Drawing Room, Lounge, Balcony, Lawn, Date Palm • 2-hour session</div></div>
+            <div class="pricing-card"><h3>Bridal Shoot (Night)</h3><div class="price-option"><span class="option-name">Partial House</span><span class="option-price">PKR 8,000</span></div><div class="price-option"><span class="option-name">Full House Access</span><span class="option-price">PKR 11,000</span></div><div class="pricing-note">🌙 Dramatic evening lighting • Godox pro kit • Fireplace (Oct-Mar)</div></div>
+            <div class="pricing-card"><h3>Dulhan Diaries</h3><div class="price-option"><span class="option-name">Two Days Full House</span><span class="option-price">PKR 16,000</span></div><div class="pricing-note">💍 Complete bridal coverage • Mix & match any function days</div></div>
+            <div class="pricing-card"><h3>Casual Shoot</h3><div class="price-option"><span class="option-name">Per Session</span><span class="option-price">PKR 7,000</span></div><div class="pricing-note">📸 Individual, couple, family portraits • 3 antique sets</div></div>
+            <div class="pricing-card featured"><div class="badge-featured">🎂 FAMILY SPECIAL</div><h3>Birthdays Event</h3><div class="price-option"><span class="option-name">Per Person</span><span class="option-price">PKR 2,000</span></div><div class="price-option"><span class="option-name">Decor Charges</span><span class="option-price">PKR 10,000</span></div><div class="pricing-note">🎈 Children under 13 FREE! • Custom backdrop • Cake smash • 2-hour session</div><div class="children-note">👶 FREE for children under 13 (max 4 per booking)</div></div>
+            <div class="pricing-card"><h3>Bridal Showers</h3><div class="price-option"><span class="option-name">Per Person</span><span class="option-price">PKR 2,000</span></div><div class="price-option"><span class="option-name">Decor Charges</span><span class="option-price">PKR 10,000</span></div><div class="pricing-note">💐 Intimate celebration • Floral decor • Bridal throne setup</div><div class="females-only">👩‍❤️‍👩 ONLY FEMALES ALLOWED</div></div>
+        </div>
+        <p class="reveal" style="text-align:center;margin-top:30px;font-style:italic;">* Advance payment required • Overtime: PKR 1,000/30min • All prices inclusive of tax</p>
+    </section>
+
+    <!-- MANDATES -->
+    <section class="mandates" id="mandates">
+        <div class="section-header reveal"><p class="eyebrow">STUDIO MANDATES</p><h2>Rules & Policies</h2></div>
+        <div class="mandate-grid">
+            <div class="mandate-item"><h4>OVERTIME POLICY</h4><p>PKR 1,000 per 30 minutes</p></div>
+            <div class="mandate-item"><h4>PHOTOGRAPHY RULE</h4><p>Professional equipment only. No cell phone snaps</p></div>
+            <div class="mandate-item"><h4>STRICTLY NO SMOKING</h4><p>Prohibited inside premises</p></div>
+            <div class="mandate-item"><h4>GUEST LIMIT</h4><p>Max 5 crew members</p></div>
+        </div>
+    </section>
+
+    <!-- SOCIAL SECTION -->
+    <section class="social-section" id="social">
+        <div class="section-header reveal"><p class="eyebrow">FIND US ON SOCIAL MEDIA</p><h2>Follow the Journey</h2></div>
+        <div class="social-cards reveal">
+            <a href="https://www.instagram.com/ask_homestudio" target="_blank" class="social-card"><div class="social-handle">@ask_homestudio</div><div class="social-platform">INSTAGRAM</div><div class="social-cta">Follow ↗️</div></a>
+            <a href="https://www.tiktok.com/@ask_homestudio" target="_blank" class="social-card"><div class="social-handle">@ask_homestudio</div><div class="social-platform">TIKTOK</div><div class="social-cta">Follow ↗️</div></a>
+            <a href="https://wa.me/923365710124" target="_blank" class="social-card"><div class="social-handle">+92 336 5710124</div><div class="social-platform">WHATSAPP</div><div class="social-cta">Message ↗️</div></a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-ornament">❧</div>
+        <h2 class="footer-title">Secure Your Set</h2>
+        <p class="footer-sub">Advance payment required to confirm your booking.</p>
+        <a href="https://wa.me/923365710124" class="wa-btn" target="_blank">✦ BOOK VIA WHATSAPP ✦</a>
+        <div class="footer-details">
+            <div class="footer-detail"><div class="footer-detail-label">LOCATION</div><div class="footer-detail-val">Street 1, Jalalabad, Dab, Mansehra</div></div>
+            <div class="footer-detail"><div class="footer-detail-label">CONTACT</div><div class="footer-detail-val">+92 336 5710124</div></div>
+            <div class="footer-detail"><div class="footer-detail-label">ESTABLISHED</div><div class="footer-detail-val">2026 · Mansehra</div></div>
+        </div>
+        <div class="studio-credit">— curated with antique soul — let's collaborate —</div>
+    </footer>
+
+    <script>
+        // Custom cursor
+        const cursor = document.getElementById('cursor');
+        const cursorRing = document.getElementById('cursorRing');
+        let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+        document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; cursor.style.left = mouseX + 'px'; cursor.style.top = mouseY + 'px'; });
+        function animateRing() { ringX += (mouseX - ringX) * 0.12; ringY += (mouseY - ringY) * 0.12; cursorRing.style.left = ringX + 'px'; cursorRing.style.top = ringY + 'px'; requestAnimationFrame(animateRing); }
+        animateRing();
+        
+        document.querySelectorAll('a, button, .room-card, .nav-side-btn, .pricing-card').forEach(el => { 
+            el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; cursorRing.style.width = '60px'; cursorRing.style.height = '60px'; }); 
+            el.addEventListener('mouseleave', () => { cursor.style.width = '10px'; cursor.style.height = '10px'; cursorRing.style.width = '36px'; cursorRing.style.height = '36px'; }); 
+        });
+        
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Hero entrance
+        gsap.timeline({ delay: 0.3 }).to('#heroEyebrow', { opacity: 1, y: 0, duration: 0.8 }).to('#heroTitle', { opacity: 1, y: 0, duration: 1 }, '-=0.4').to('#heroTagline', { opacity: 0.8, y: 0, duration: 1 }, '-=0.6');
+        
+        // Slideshow functionality with side arrows
+        const slidesTrack = document.getElementById('slidesTrack');
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+        
+        function updateSlideshow() {
+            const offset = -currentSlide * 100;
+            slidesTrack.style.transform = `translateX(${offset}%)`;
+            document.getElementById('slideCounter').textContent = `SET ${String(currentSlide + 1).padStart(2,'0')} OF ${String(totalSlides).padStart(2,'0')}`;
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateSlideshow(); } }
+        function prevSlide() { if (currentSlide > 0) { currentSlide--; updateSlideshow(); } }
+        
+        document.getElementById('nextSlideBtn').addEventListener('click', nextSlide);
+        document.getElementById('prevSlideBtn').addEventListener('click', prevSlide);
+        
+        // Create dots
+        const dotsContainer = document.getElementById('slideDots');
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            dot.addEventListener('click', () => { currentSlide = i; updateSlideshow(); });
+            dotsContainer.appendChild(dot);
+        }
+        updateSlideshow();
+        
+        // Keyboard navigation for slideshow
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+        
+        // Menu active link highlighting based on scroll
+        const sections = document.querySelectorAll('section, header');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        
+        function updateActiveMenu() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                const sectionBottom = sectionTop + section.offsetHeight;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionBottom) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href').substring(1);
+                if (href === current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateActiveMenu);
+        window.addEventListener('load', updateActiveMenu);
+        
+        // Reveal animations
+        document.querySelectorAll('.reveal').forEach(el => { 
+            gsap.fromTo(el, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, scrollTrigger: { trigger: el, start: "top 88%", toggleActions: "play none none reverse" } }); 
+        });
+        
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        if(menuToggle) {
+            menuToggle.addEventListener('click', () => { navMenu.classList.toggle('active'); });
+        }
+        document.querySelectorAll('.nav-menu a').forEach(link => { 
+            link.addEventListener('click', () => { 
+                navMenu.classList.remove('active'); 
+            }); 
+        });
+        
+        window.addEventListener('load', () => { ScrollTrigger.refresh(); });
+        window.addEventListener('resize', () => { ScrollTrigger.refresh(); });
+    </script>
+</body>
+</html>
